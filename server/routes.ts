@@ -1,4 +1,6 @@
 import express, { type Express } from "express";
+import { sceneRouter } from "./scene-routes";
+import { willowbrookDemoRouter } from "./willowbrook-demo";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
@@ -11,8 +13,11 @@ import {
 } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  await storage.ready;
   // API routes
   const apiRouter = express.Router();
+  apiRouter.use(sceneRouter());
+  apiRouter.use(willowbrookDemoRouter());
 
   // User routes
   apiRouter.get("/users/:id", async (req, res) => {
@@ -383,11 +388,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       // In a real app, we'd get userId from the auth token
       const userId = 1; // Demo user ID
-      const eventData = insertTimelineEventSchema.parse({
+      const eventData = insertTimelineEventSchema.extend({
+        date: z.union([z.date(), z.string().datetime()]).pipe(z.coerce.date()),
+        title: z.string().trim().min(1).max(120),
+      }).parse({
         ...req.body,
         userId
       });
       
+      if (eventData.projectId != null) {
+        const project = await storage.getProject(eventData.projectId);
+        if (project?.userId !== 1) return res.status(404).json({ message: "Project not found." });
+      }
       const event = await storage.createTimelineEvent(eventData);
       res.status(201).json(event);
     } catch (error) {
@@ -406,7 +418,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     try {
       // In a real app, we'd verify ownership
-      const updatedEvent = await storage.updateTimelineEvent(eventId, req.body);
+      const update = insertTimelineEventSchema.omit({ userId: true }).extend({
+        date: z.union([z.date(), z.string().datetime()]).pipe(z.coerce.date()),
+        title: z.string().trim().min(1).max(120),
+      }).partial().strict().safeParse(req.body);
+      if (!update.success || Object.keys(update.data).length === 0) {
+        return res.status(400).json({ message: "Provide a valid milestone update." });
+      }
+      if (update.data.projectId != null) {
+        const project = await storage.getProject(update.data.projectId);
+        if (project?.userId !== 1) return res.status(404).json({ message: "Project not found." });
+      }
+      const updatedEvent = await storage.updateTimelineEvent(eventId, update.data);
       if (!updatedEvent) {
         return res.status(404).json({ message: "Timeline event not found" });
       }

@@ -1,10 +1,8 @@
+import PortalLayout from "@/components/PortalLayout";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { Plus, Upload, Search, Eye, ChevronDown } from "lucide-react";
-import Header from "@/components/Header";
-import SidebarNavigation from "@/components/SidebarNavigation";
-import MobileNavigation from "@/components/MobileNavigation";
 import ThreeJSModelViewer from "@/components/ThreeJSModelViewer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,19 +29,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Model } from "@shared/schema";
+import type { Model, Property } from "@shared/schema";
 
 const Models = () => {
-  const [location, setLocation] = useLocation();
+  const [, setLocation] = useLocation();
+  const search = useSearch();
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   
   // Get propertyId from URL params if available
-  const params = new URLSearchParams(location.split("?")[1]);
+  const params = new URLSearchParams(search);
   const propertyId = params.get("propertyId") ? parseInt(params.get("propertyId")!) : null;
   
   // Fetch models
-  const { data: models = [], isLoading } = useQuery({
+  const { data: models = [], isLoading } = useQuery<Model[]>({
     queryKey: propertyId 
       ? [`/api/models?propertyId=${propertyId}`] 
       : ['/api/models'],
@@ -51,8 +50,8 @@ const Models = () => {
   });
   
   // Fetch property details if propertyId is provided
-  const { data: property } = useQuery({
-    queryKey: propertyId ? [`/api/properties/${propertyId}`] : null,
+  const { data: property } = useQuery<Property>({
+    queryKey: [`/api/properties/${propertyId}`],
     enabled: !!propertyId,
   });
   
@@ -79,13 +78,8 @@ const Models = () => {
   };
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
-      <Header />
-      
-      <div className="flex flex-1 overflow-hidden">
-        <SidebarNavigation />
-        
-        <main className="flex-1 flex flex-col overflow-hidden">
+    <PortalLayout>
+      <main className="flex-1 flex flex-col overflow-hidden">
           {/* Page Header */}
           <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4 flex justify-between items-center">
             <div>
@@ -98,16 +92,9 @@ const Models = () => {
                   : "Manage and view your property 3D visualizations"}
               </p>
             </div>
-            <div className="flex space-x-2">
-              <Button variant="outline">
-                <Upload className="mr-1 h-4 w-4" />
-                Import Model
-              </Button>
-              <Button>
-                <Plus className="mr-1 h-4 w-4" />
-                New 3D Model
-              </Button>
-            </div>
+            <Button asChild>
+              <Link href={propertyId ? `/properties/${propertyId}/scene` : "/viewer"}><Upload aria-hidden="true" /> Open Scene Studio</Link>
+            </Button>
           </div>
 
           {/* Filters */}
@@ -245,10 +232,7 @@ const Models = () => {
             )}
           </div>
         </main>
-      </div>
-      
-      <MobileNavigation />
-    </div>
+    </PortalLayout>
   );
 };
 

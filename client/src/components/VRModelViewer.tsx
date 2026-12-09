@@ -63,7 +63,7 @@ const VRModelViewer = ({ propertyId, propertyName, className = "w-full h-80" }: 
       building.setAttribute('width', '4');
       building.setAttribute('height', '4');
       building.setAttribute('depth', '4');
-      building.setAttribute('color', '#0055A4'); // AugmentedRealityRE primary color
+      building.setAttribute('color', '#c62828'); // AugmentedRealityRE primary color
       building.setAttribute('animation', 'property: rotation; to: 0 360 0; loop: true; dur: 20000');
       scene.appendChild(building);
 
@@ -71,7 +71,7 @@ const VRModelViewer = ({ propertyId, propertyName, className = "w-full h-80" }: 
       const hotspot1 = document.createElement('a-sphere');
       hotspot1.setAttribute('position', '-2 3 -5');
       hotspot1.setAttribute('radius', '0.3');
-      hotspot1.setAttribute('color', '#00AEEF'); // Secondary color
+      hotspot1.setAttribute('color', '#dc4545'); // Secondary color
       hotspot1.setAttribute('animation', 'property: scale; to: 1.2 1.2 1.2; dir: alternate; loop: true; dur: 1000');
       hotspot1.setAttribute('class', 'clickable');
       scene.appendChild(hotspot1);
@@ -79,7 +79,7 @@ const VRModelViewer = ({ propertyId, propertyName, className = "w-full h-80" }: 
       const hotspot2 = document.createElement('a-sphere');
       hotspot2.setAttribute('position', '2 3 -5');
       hotspot2.setAttribute('radius', '0.3');
-      hotspot2.setAttribute('color', '#FF6B00'); // Accent color
+      hotspot2.setAttribute('color', '#f87171'); // Accent color
       hotspot2.setAttribute('animation', 'property: scale; to: 1.2 1.2 1.2; dir: alternate; loop: true; dur: 1000');
       hotspot2.setAttribute('class', 'clickable');
       scene.appendChild(hotspot2);
@@ -104,13 +104,13 @@ const VRModelViewer = ({ propertyId, propertyName, className = "w-full h-80" }: 
       // Add hand tracking support
       const leftHand = document.createElement('a-entity');
       leftHand.setAttribute('id', 'leftHand');
-      leftHand.setAttribute('hand-controls', 'hand: left; handModelStyle: lowPoly; color: #0055A4');
+      leftHand.setAttribute('hand-controls', 'hand: left; handModelStyle: lowPoly; color: #c62828');
       leftHand.setAttribute('laser-controls', 'hand: left');
       cameraRig.appendChild(leftHand);
 
       const rightHand = document.createElement('a-entity');
       rightHand.setAttribute('id', 'rightHand');
-      rightHand.setAttribute('hand-controls', 'hand: right; handModelStyle: lowPoly; color: #0055A4');
+      rightHand.setAttribute('hand-controls', 'hand: right; handModelStyle: lowPoly; color: #c62828');
       rightHand.setAttribute('laser-controls', 'hand: right');
       cameraRig.appendChild(rightHand);
 
@@ -200,7 +200,7 @@ const VRModelViewer = ({ propertyId, propertyName, className = "w-full h-80" }: 
       <CardHeader>
         <div className="flex justify-between items-center">
           <CardTitle className="flex items-center gap-2">
-            <VrHeadset className="h-5 w-5 text-primary" />
+            <Headphones className="h-5 w-5 text-primary" />
             VR Property Experience
           </CardTitle>
           <div className="flex gap-2">
@@ -229,7 +229,7 @@ const VRModelViewer = ({ propertyId, propertyName, className = "w-full h-80" }: 
         <div className="flex justify-between mt-4">
           <div className="flex gap-2">
             <Button onClick={enterVR} disabled={!isVRSupported}>
-              <VrHeadset className="mr-2 h-4 w-4" />
+              <Headphones className="mr-2 h-4 w-4" />
               {isVRActive ? 'In VR Mode' : 'Enter VR'}
             </Button>
             <Button variant="outline" onClick={startCollaborativeSession}>

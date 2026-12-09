@@ -1,105 +1,51 @@
-import { useState } from "react";
-import { useUser } from "@/context/UserContext";
-import { useTheme } from "@/context/ThemeContext";
+import { Link, useLocation } from "wouter";
+import { Building2, FolderKanban, Glasses, LayoutDashboard, Menu, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Link } from "wouter";
-import { Sun, Moon, Settings, Bell, HelpCircle, LogOut } from "lucide-react";
-import ARRELogo from "@/assets/ARRE Logo.png";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import logo from "@/assets/arre-brand.png";
 
-const Header = () => {
-  const { user, logout } = useUser();
-  const { theme, toggleTheme } = useTheme();
+const destinations = [
+  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/projects", label: "Projects", icon: FolderKanban },
+  { href: "/viewer", label: "VR/AR Viewer", icon: Glasses },
+  { href: "/settings", label: "Settings", icon: Settings },
+];
+
+export default function Header() {
+  const [location] = useLocation();
+  const isActive = (href: string) => location === href ||
+    (href === "/viewer" && location.endsWith("/scene"));
 
   return (
-    <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 py-2 px-4 flex items-center justify-between shadow-sm">
-      <div className="flex items-center">
-        <div className="flex items-center space-x-3">
-          <img
-            src={ARRELogo}
-            alt="ARRE Logo"
-            className="h-10 w-10 object-contain"
-          />
-          <div className="flex flex-col">
-            <span className="font-bold text-primary dark:text-primary text-xl">ARRE</span>
-            <span className="text-xs text-gray-600 dark:text-gray-400 -mt-1">Augmented Reality Real Estate</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex items-center space-x-6">
-        <div className="hidden md:flex items-center space-x-4">
-          <Button variant="ghost" size="icon">
-            <Bell className="h-5 w-5 text-gray-600 dark:text-gray-400" />
-          </Button>
-          <Button variant="ghost" size="icon">
-            <Settings className="h-5 w-5 text-gray-600 dark:text-gray-400" />
-          </Button>
-          <Button variant="ghost" size="icon">
-            <HelpCircle className="h-5 w-5 text-gray-600 dark:text-gray-400" />
-          </Button>
-          <Button variant="ghost" size="icon" onClick={toggleTheme}>
-            {theme === "light" ? (
-              <Moon className="h-5 w-5 text-gray-600" />
-            ) : (
-              <Sun className="h-5 w-5 text-gray-400" />
-            )}
-          </Button>
-        </div>
-
+    <header className="relative z-30 shrink-0 border-b bg-white">
+      <div className="mx-auto flex h-16 max-w-[85rem] items-center justify-between gap-4 px-5 sm:px-8">
+        <Link href="/" className="flex items-center gap-3 font-bold" aria-label="ARRE dashboard">
+          <img src={logo} alt="" className="size-9 rounded-lg object-contain" />
+          <span>ARRE</span>
+        </Link>
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+          {destinations.map(({ href, label, icon: Icon }) => (
+            <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
+              className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${isActive(href) ? "bg-muted text-foreground" : "hover:bg-muted"}`}>
+              <Icon aria-hidden="true" className="size-4" />{label}
+            </Link>
+          ))}
+        </nav>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <div className="flex items-center space-x-2 cursor-pointer">
-              <span className="hidden md:inline text-sm font-medium dark:text-gray-300">
-                {user?.fullName}
-              </span>
-              <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center overflow-hidden">
-                {user?.profileImage ? (
-                  <img
-                    src={user.profileImage}
-                    alt="User profile"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="text-sm font-medium">
-                    {user?.fullName?.charAt(0) || "U"}
-                  </span>
-                )}
-              </div>
-            </div>
+            <Button variant="ghost" size="icon" aria-label="Open navigation"><Menu aria-hidden="true" /></Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem className="md:hidden" onClick={toggleTheme}>
-              {theme === "light" ? (
-                <Moon className="mr-2 h-4 w-4" />
-              ) : (
-                <Sun className="mr-2 h-4 w-4" />
-              )}
-              <span>{theme === "light" ? "Dark Mode" : "Light Mode"}</span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={logout}>
-              <LogOut className="mr-2 h-4 w-4" />
-              <span>Log out</span>
-            </DropdownMenuItem>
+          <DropdownMenuContent align="end">
+            {destinations.map(({ href, label, icon: Icon }) => (
+              <DropdownMenuItem key={href} asChild className="md:hidden">
+                <Link href={href}><Icon aria-hidden="true" />{label}</Link>
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuItem asChild><Link href="/properties"><Building2 aria-hidden="true" />Properties</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild><Link href="/operations"><LayoutDashboard aria-hidden="true" />Client Portal</Link></DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

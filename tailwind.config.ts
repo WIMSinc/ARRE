@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import colors from "tailwindcss/colors";
 
 export default {
   darkMode: ["class"],
@@ -10,7 +11,23 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      fontFamily: {
+        sans: ["DM Sans", "system-ui", "sans-serif"],
+        display: ["Crimson Pro", "Georgia", "serif"],
+      },
       colors: {
+        // Rebrand legacy utility classes used by the existing operations screens.
+        gray: colors.neutral,
+        slate: colors.neutral,
+        blue: colors.red,
+        indigo: colors.neutral,
+        cyan: colors.neutral,
+        sky: colors.neutral,
+        purple: colors.neutral,
+        violet: colors.neutral,
+        success: "hsl(var(--success))",
+        warning: "hsl(var(--warning))",
+        info: "hsl(var(--info))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

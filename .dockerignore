@@ -1,0 +1,23 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!tailwind.config.ts
+!postcss.config.js
+!client/
+!client/**
+!server/
+!server/**
+!shared/
+!shared/**
+!migrations/
+!migrations/**
+!attached_assets/
+!attached_assets/ARRE Logo.png
+**/.env*
+**/*.pem
+**/*.key
+**/*.crt
+**/*.pdf
+**/*.zip

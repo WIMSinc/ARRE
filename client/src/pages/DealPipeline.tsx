@@ -1,9 +1,7 @@
+import PortalLayout from "@/components/PortalLayout";
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import Header from "@/components/Header";
-import SidebarNavigation from "@/components/SidebarNavigation";
-import MobileNavigation from "@/components/MobileNavigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -64,11 +62,8 @@ export default function DealPipeline() {
   const closedWon = deals.filter(d => d.stage === "closed_won").reduce((s, d) => s + (d.value || 0), 0);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-gray-950">
-      <SidebarNavigation />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6">
+    <PortalLayout>
+      <main className="flex-1 overflow-y-auto p-4 md:p-6">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center justify-between mb-6">
               <div>
@@ -174,8 +169,6 @@ export default function DealPipeline() {
             </div>
           </div>
         </main>
-      </div>
-      <MobileNavigation />
 
       {/* Edit Deal Dialog */}
       {editDeal && (
@@ -209,6 +202,6 @@ export default function DealPipeline() {
           </DialogContent>
         </Dialog>
       )}
-    </div>
+    </PortalLayout>
   );
 }

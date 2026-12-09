@@ -1,19 +1,11 @@
+import PortalLayout from "@/components/PortalLayout";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Plus, Search, Clock, Check, ChevronDown } from "lucide-react";
-import Header from "@/components/Header";
-import SidebarNavigation from "@/components/SidebarNavigation";
-import MobileNavigation from "@/components/MobileNavigation";
+import { Search, Clock, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Select,
   SelectContent,
@@ -32,7 +24,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Project } from "@shared/schema";
+import type { Project, TeamMember } from "@shared/schema";
 import { Link } from "wouter";
 
 const ProjectStatus = ({ status }: { status: string }) => {
@@ -63,17 +55,17 @@ const Projects = () => {
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   
   // Fetch projects
-  const { data: projects = [], isLoading } = useQuery({
+  const { data: projects = [], isLoading } = useQuery<Project[]>({
     queryKey: ['/api/projects'],
     enabled: true,
   });
   
   // Fetch team members (for display on project cards)
-  const { data: teamMembersMap = {} } = useQuery({
+  const { data: teamMembersMap = {} } = useQuery<TeamMember[], Error, Record<number, TeamMember[]>>({
     queryKey: ['/api/team-members'],
     enabled: true,
     select: (data) => {
-      const map = {};
+      const map: Record<number, TeamMember[]> = {};
       data.forEach(member => {
         if (!map[member.projectId]) {
           map[member.projectId] = [];
@@ -96,29 +88,18 @@ const Projects = () => {
   });
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
-      <Header />
-      
-      <div className="flex flex-1 overflow-hidden">
-        <SidebarNavigation />
-        
-        <main className="flex-1 flex flex-col overflow-hidden">
+    <PortalLayout>
+      <main className="flex-1 flex flex-col overflow-hidden">
           {/* Page Header */}
-          <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4 flex justify-between items-center">
+          <div className="bg-card border-b border-gray-200 dark:border-gray-800 px-5 py-6 sm:px-8 flex justify-between items-center">
             <div>
-              <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Projects</h1>
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground">Projects</h1>
               <p className="text-sm text-gray-500 dark:text-gray-400">Manage your development and visualization projects</p>
-            </div>
-            <div>
-              <Button>
-                <Plus className="mr-1 h-4 w-4" />
-                New Project
-              </Button>
             </div>
           </div>
 
           {/* Filters */}
-          <div className="bg-white dark:bg-gray-900 p-4 border-b border-gray-200 dark:border-gray-800">
+          <div className="bg-card px-5 py-4 sm:px-8 border-b">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="relative flex-grow">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
@@ -151,7 +132,7 @@ const Projects = () => {
           </div>
 
           {/* Projects List */}
-          <div className="flex-1 overflow-y-auto dashboard-scrollbar p-6 bg-gray-50 dark:bg-gray-900">
+          <div className="flex-1 overflow-y-auto dashboard-scrollbar p-5 sm:p-8 bg-background">
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {Array(6).fill(0).map((_, index) => (
@@ -191,7 +172,7 @@ const Projects = () => {
                         <div className="grid grid-cols-2 gap-3">
                           <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded">
                             <p className="text-xs text-gray-500 dark:text-gray-400">Budget</p>
-                            <p className="font-semibold dark:text-white">${(project.budget / 1000000).toFixed(1)}M</p>
+                            <p className="font-semibold dark:text-white">{project.budget == null ? "—" : `$${(project.budget / 1000000).toFixed(1)}M`}</p>
                           </div>
                           <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded">
                             <p className="text-xs text-gray-500 dark:text-gray-400">ROI (est.)</p>
@@ -205,7 +186,7 @@ const Projects = () => {
                             <div className="flex -space-x-2">
                               {teamMembers.slice(0, 3).map((member) => (
                                 <Avatar key={member.id} className="h-6 w-6 border-2 border-white dark:border-gray-800">
-                                  <AvatarImage src={member.imageUrl} alt={member.name} />
+                                  <AvatarImage src={member.imageUrl ?? undefined} alt={member.name} />
                                   <AvatarFallback className="text-xs">{member.name.charAt(0)}</AvatarFallback>
                                 </Avatar>
                               ))}
@@ -218,25 +199,16 @@ const Projects = () => {
                           </div>
                         )}
                       </CardContent>
-                      <CardFooter className="flex justify-between pt-0">
-                        <Button variant="outline" size="sm" className="text-gray-700 dark:text-gray-300">
-                          Details
-                        </Button>
-                        
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-                              <ChevronDown className="h-4 w-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem>Edit Project</DropdownMenuItem>
-                            <DropdownMenuItem>View Timeline</DropdownMenuItem>
-                            <DropdownMenuItem>Manage Team</DropdownMenuItem>
-                            <DropdownMenuItem>Export Data</DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </CardFooter>
+                      {project.propertyId != null && (
+                        <CardFooter className="flex flex-wrap gap-2 pt-0">
+                          <Button variant="outline" size="sm" asChild>
+                            <Link href={`/properties/${project.propertyId}`}>Open property</Link>
+                          </Button>
+                          <Button variant="ghost" size="sm" className="text-primary" asChild>
+                            <Link href={`/properties/${project.propertyId}/scene`}>Scene Studio</Link>
+                          </Button>
+                        </CardFooter>
+                      )}
                     </Card>
                   );
                 })}
@@ -262,21 +234,15 @@ const Projects = () => {
                   <p className="text-gray-500 dark:text-gray-400 mb-6">
                     {searchTerm || statusFilter
                       ? "Try adjusting your search or filters to find what you're looking for."
-                      : "Create your first project to get started with visualization and management."}
+                      : "No development projects have been added."}
                   </p>
-                  <Button>
-                    <Plus className="mr-1 h-4 w-4" />
-                    New Project
-                  </Button>
                 </div>
               </div>
             )}
           </div>
         </main>
-      </div>
       
-      <MobileNavigation />
-    </div>
+    </PortalLayout>
   );
 };
 

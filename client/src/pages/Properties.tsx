@@ -1,11 +1,8 @@
+import PortalLayout from "@/components/PortalLayout";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Plus, Search, SlidersHorizontal } from "lucide-react";
-import Header from "@/components/Header";
-import SidebarNavigation from "@/components/SidebarNavigation";
-import MobileNavigation from "@/components/MobileNavigation";
+import { Search } from "lucide-react";
 import PropertyCard from "@/components/PropertyCard";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -24,7 +21,7 @@ const Properties = () => {
   const [sortBy, setSortBy] = useState<string | null>(null);
 
   // Fetch properties
-  const { data: properties = [], isLoading } = useQuery({
+  const { data: properties = [], isLoading } = useQuery<Property[]>({
     queryKey: ['/api/properties'],
     enabled: true,
   });
@@ -59,33 +56,22 @@ const Properties = () => {
         return a.visualizationProgress - b.visualizationProgress;
       }
       // Default sorting (recent first)
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      return new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime();
     });
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
-      <Header />
-      
-      <div className="flex flex-1 overflow-hidden">
-        <SidebarNavigation />
-        
-        <main className="flex-1 flex flex-col overflow-hidden">
+    <PortalLayout>
+      <main className="flex-1 flex flex-col overflow-hidden">
           {/* Page Header */}
-          <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4 flex justify-between items-center">
+          <div className="bg-card border-b border-gray-200 dark:border-gray-800 px-5 py-6 sm:px-8 flex justify-between items-center">
             <div>
-              <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Properties</h1>
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground">Properties</h1>
               <p className="text-sm text-gray-500 dark:text-gray-400">Manage your commercial real estate properties</p>
-            </div>
-            <div>
-              <Button>
-                <Plus className="mr-1 h-4 w-4" />
-                Add Property
-              </Button>
             </div>
           </div>
 
           {/* Filters */}
-          <div className="bg-white dark:bg-gray-900 p-4 border-b border-gray-200 dark:border-gray-800">
+          <div className="bg-card px-5 py-4 sm:px-8 border-b">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="relative flex-grow">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
@@ -132,16 +118,12 @@ const Properties = () => {
                   </SelectContent>
                 </Select>
                 
-                <Button variant="outline" size="icon" className="h-10 w-10">
-                  <SlidersHorizontal className="h-4 w-4" />
-                  <span className="sr-only">Advanced Filters</span>
-                </Button>
               </div>
             </div>
           </div>
 
           {/* Properties List */}
-          <div className="flex-1 overflow-y-auto dashboard-scrollbar p-6 bg-gray-50 dark:bg-gray-900">
+          <div className="flex-1 overflow-y-auto dashboard-scrollbar p-5 sm:p-8 bg-background">
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {Array(6).fill(0).map((_, index) => (
@@ -165,21 +147,15 @@ const Properties = () => {
                   <p className="text-gray-500 dark:text-gray-400 mb-6">
                     {searchTerm || propertyType
                       ? "Try adjusting your search or filters to find what you're looking for."
-                      : "Create your first property to get started with your portfolio."}
+                      : "No properties have been added."}
                   </p>
-                  <Button>
-                    <Plus className="mr-1 h-4 w-4" />
-                    Add Property
-                  </Button>
                 </div>
               </div>
             )}
           </div>
         </main>
-      </div>
       
-      <MobileNavigation />
-    </div>
+    </PortalLayout>
   );
 };
 

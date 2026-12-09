@@ -1,6 +1,5 @@
 import { useRef, useEffect } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { useThreeJS } from '@/hooks/use-threejs';
 
 interface ThreeJSModelViewerProps {
@@ -10,25 +9,14 @@ interface ThreeJSModelViewerProps {
 
 const ThreeJSModelViewer = ({ modelId, className = "w-full h-80" }: ThreeJSModelViewerProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { scene, camera, renderer, controls, isInitialized, initializeThreeJS } = useThreeJS();
+  const { scene, camera, isUnavailable, initializeThreeJS } = useThreeJS();
 
   useEffect(() => {
-    if (containerRef.current && !isInitialized) {
-      initializeThreeJS(containerRef.current);
-      
-      // Setup basic scene with a building
-      setupBasicScene();
-    }
-    
-    // Cleanup on unmount
-    return () => {
-      if (renderer) {
-        renderer.dispose();
-      }
-    };
-  }, [containerRef, isInitialized, initializeThreeJS]);
+    const container = containerRef.current;
+    if (container) return initializeThreeJS(container);
+  }, [initializeThreeJS]);
 
-  const setupBasicScene = () => {
+  useEffect(() => {
     if (!scene || !camera) return;
     
     // Add ambient light
@@ -43,7 +31,7 @@ const ThreeJSModelViewer = ({ modelId, className = "w-full h-80" }: ThreeJSModel
     // Create a simple building (box)
     const buildingGeometry = new THREE.BoxGeometry(2, 4, 2);
     const buildingMaterial = new THREE.MeshPhongMaterial({ 
-      color: 0x0055a4,  // Primary blue color
+      color: 0xc62828,
       flatShading: true,
     });
     const building = new THREE.Mesh(buildingGeometry, buildingMaterial);
@@ -119,14 +107,16 @@ const ThreeJSModelViewer = ({ modelId, className = "w-full h-80" }: ThreeJSModel
     // Position camera
     camera.position.set(5, 5, 5);
     camera.lookAt(0, 0, 0);
-  };
+  }, [scene, camera]);
 
   return (
     <div 
       ref={containerRef}
       className={`three-d-placeholder ${className}`}
       aria-label="3D Model Viewer"
-    ></div>
+    >
+      {isUnavailable && <p className="p-4 text-sm">3D preview requires WebGL.</p>}
+    </div>
   );
 };
 

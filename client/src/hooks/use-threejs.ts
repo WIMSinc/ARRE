@@ -7,7 +7,7 @@ export const useThreeJS = () => {
   const [camera, setCamera] = useState<THREE.PerspectiveCamera | null>(null);
   const [renderer, setRenderer] = useState<THREE.WebGLRenderer | null>(null);
   const [controls, setControls] = useState<OrbitControls | null>(null);
-  const [isInitialized, setIsInitialized] = useState(false);
+  const [isUnavailable, setIsUnavailable] = useState(false);
 
   const initializeThreeJS = useCallback((container: HTMLElement) => {
     // Create scene
@@ -23,12 +23,17 @@ export const useThreeJS = () => {
     );
     
     // Create renderer
-    const newRenderer = new THREE.WebGLRenderer({ antialias: true });
+    let newRenderer: THREE.WebGLRenderer;
+    try {
+      newRenderer = new THREE.WebGLRenderer({ antialias: true });
+    } catch {
+      setIsUnavailable(true);
+      return;
+    }
     newRenderer.setSize(container.clientWidth, container.clientHeight);
     newRenderer.setPixelRatio(window.devicePixelRatio);
     
     // Add renderer to container
-    container.innerHTML = '';
     container.appendChild(newRenderer.domElement);
     
     // Create controls
@@ -37,8 +42,9 @@ export const useThreeJS = () => {
     newControls.dampingFactor = 0.05;
     
     // Set up animation loop
+    let animationFrame: number;
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationFrame = requestAnimationFrame(animate);
       newControls.update();
       newRenderer.render(newScene, newCamera);
     };
@@ -62,12 +68,13 @@ export const useThreeJS = () => {
     setCamera(newCamera);
     setRenderer(newRenderer);
     setControls(newControls);
-    setIsInitialized(true);
     
     // Cleanup on unmount
     return () => {
       window.removeEventListener('resize', handleResize);
-      container.removeChild(newRenderer.domElement);
+      cancelAnimationFrame(animationFrame);
+      newControls.dispose();
+      newRenderer.domElement.remove();
       newRenderer.dispose();
     };
   }, []);
@@ -77,7 +84,7 @@ export const useThreeJS = () => {
     camera,
     renderer,
     controls,
-    isInitialized,
+    isUnavailable,
     initializeThreeJS
   };
 };

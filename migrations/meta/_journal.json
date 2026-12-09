@@ -8,6 +8,20 @@
       "when": 1748212828391,
       "tag": "0000_glamorous_captain_britain",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796674443999,
+      "tag": "0001_complete_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796679721011,
+      "tag": "0002_property_scenes",
+      "breakpoints": true
     }
   ]
 }

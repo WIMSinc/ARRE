@@ -113,10 +113,10 @@ const PropertyCard = ({ property }: PropertyCardProps) => {
               Details
             </Button>
           </Link>
-          <Link href={`/models?propertyId=${property.id}`}>
+          <Link href={`/properties/${property.id}/scene`}>
             <Button variant="secondary" size="sm">
               <Axis3d className="mr-1 h-4 w-4" />
-              View 3D
+              Scene Studio
             </Button>
           </Link>
         </div>

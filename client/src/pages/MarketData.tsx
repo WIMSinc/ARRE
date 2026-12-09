@@ -1,6 +1,4 @@
-import Header from "@/components/Header";
-import SidebarNavigation from "@/components/SidebarNavigation";
-import MobileNavigation from "@/components/MobileNavigation";
+import PortalLayout from "@/components/PortalLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,18 +40,15 @@ export default function MarketData() {
   const [propType, setPropType] = useState("all");
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-gray-950">
-      <SidebarNavigation />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6">
+    <PortalLayout>
+      <main className="flex-1 overflow-y-auto p-4 md:p-6">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
                   <BarChart3 className="h-6 w-6 text-primary" /> Market Data & Intelligence
                 </h1>
-                <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Comparable sales, foot traffic, demographics, and AI-driven market insights</p>
+                <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Illustrative market data · sample figures are not from connected sources</p>
               </div>
               <div className="flex gap-2">
                 <Select value={market} onValueChange={setMarket}>
@@ -178,8 +173,6 @@ export default function MarketData() {
             </div>
           </div>
         </main>
-      </div>
-      <MobileNavigation />
-    </div>
+    </PortalLayout>
   );
 }

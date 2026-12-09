@@ -1,6 +1,7 @@
 import { pgTable, text, serial, integer, boolean, jsonb, timestamp, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+import type { ModelRequest, SceneManifest } from "./scene";
 
 // User Model
 export const users = pgTable("users", {
@@ -270,3 +271,17 @@ export interface Stats {
   activeProjects: number;
   clientPresentations: number;
 }
+
+export const propertyScenes = pgTable("property_scenes", {
+  propertyId: integer("property_id").primaryKey().references(() => properties.id, { onDelete: "cascade" }),
+  draft: jsonb("draft").$type<SceneManifest>().notNull(),
+  published: jsonb("published").$type<SceneManifest>(),
+});
+
+export const sceneModelRequests = pgTable("scene_model_requests", {
+  id: serial("id").primaryKey(),
+  propertyId: integer("property_id").notNull().references(() => properties.id, { onDelete: "cascade" }),
+  source: text("source").$type<ModelRequest["source"]>().notNull(),
+  brief: text("brief").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});

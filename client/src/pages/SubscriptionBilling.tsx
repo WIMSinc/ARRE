@@ -1,9 +1,7 @@
+import PortalLayout from "@/components/PortalLayout";
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import Header from "@/components/Header";
-import SidebarNavigation from "@/components/SidebarNavigation";
-import MobileNavigation from "@/components/MobileNavigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -88,17 +86,14 @@ export default function SubscriptionBilling() {
   const currentPlan = sub?.plan || "professional";
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-gray-950">
-      <SidebarNavigation />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6">
+    <PortalLayout>
+      <main className="flex-1 overflow-y-auto p-4 md:p-6">
           <div className="max-w-5xl mx-auto">
             <div className="mb-8">
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
                 <CreditCard className="h-6 w-6 text-primary" /> Subscription & Billing
               </h1>
-              <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Manage your ARRE subscription plan</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Preview plan options. Checkout and payments are not connected.</p>
             </div>
 
             {/* Current Status */}
@@ -197,8 +192,6 @@ export default function SubscriptionBilling() {
             </Card>
           </div>
         </main>
-      </div>
-      <MobileNavigation />
-    </div>
+    </PortalLayout>
   );
 }

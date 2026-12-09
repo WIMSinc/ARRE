@@ -1,3 +1,4 @@
+import PortalLayout from "@/components/PortalLayout";
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Link, useParams, useLocation } from "wouter";
@@ -14,11 +15,8 @@ import {
   Download,
   Share2,
   FolderKanban,
-  Plus
+  Plus, Upload, Eye, ChevronDown
 } from "lucide-react";
-import Header from "@/components/Header";
-import SidebarNavigation from "@/components/SidebarNavigation";
-import MobileNavigation from "@/components/MobileNavigation";
 import ThreeJSModelViewer from "@/components/ThreeJSModelViewer";
 import VRExperience from "@/components/VRExperience";
 import MobileARViewer from "@/components/MobileARViewer";
@@ -26,12 +24,14 @@ import AppleVisionProSupport from "@/components/AppleVisionProSupport";
 import ProjectTimeline from "@/components/ProjectTimeline";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -42,14 +42,14 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Property, Project, Model } from "@shared/schema";
+import { Property, Project, Model, TimelineEvent } from "@shared/schema";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
 const PropertyDetails = () => {
   const { id } = useParams();
   const [_, navigate] = useLocation();
-  const propertyId = parseInt(id);
+  const propertyId = Number(id);
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("overview");
   
@@ -72,8 +72,8 @@ const PropertyDetails = () => {
   });
   
   // Fetch timeline events for the first project (if any)
-  const { data: timelineEvents = [], isLoading: timelineLoading } = useQuery({
-    queryKey: projects.length > 0 ? [`/api/timeline-events?projectId=${projects[0]?.id}`] : null,
+  const { data: timelineEvents = [], isLoading: timelineLoading } = useQuery<TimelineEvent[]>({
+    queryKey: [`/api/timeline-events?projectId=${projects[0]?.id}`],
     enabled: projects.length > 0,
   });
   
@@ -125,7 +125,7 @@ const PropertyDetails = () => {
       case 'Retail':
         return 'bg-secondary/10 text-secondary border-secondary/20';
       case 'Mixed-Use':
-        return 'bg-accent/10 text-accent border-accent/20';
+        return 'bg-accent text-accent-foreground border-primary/20';
       default:
         return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
     }
@@ -133,11 +133,8 @@ const PropertyDetails = () => {
   
   if (propertyLoading) {
     return (
-      <div className="flex flex-col h-screen overflow-hidden">
-        <Header />
-        <div className="flex flex-1 overflow-hidden">
-          <SidebarNavigation />
-          <main className="flex-1 flex flex-col overflow-hidden bg-gray-50 dark:bg-gray-900 p-6">
+      <PortalLayout>
+        <main className="flex-1 flex flex-col overflow-hidden bg-background p-6">
             <div className="flex justify-center items-center h-full">
               <div className="animate-pulse flex flex-col items-center">
                 <div className="h-8 w-64 bg-gray-200 dark:bg-gray-700 rounded mb-4"></div>
@@ -145,23 +142,18 @@ const PropertyDetails = () => {
               </div>
             </div>
           </main>
-        </div>
-        <MobileNavigation />
-      </div>
+      </PortalLayout>
     );
   }
   
   if (!property) {
     return (
-      <div className="flex flex-col h-screen overflow-hidden">
-        <Header />
-        <div className="flex flex-1 overflow-hidden">
-          <SidebarNavigation />
-          <main className="flex-1 flex flex-col overflow-hidden bg-gray-50 dark:bg-gray-900 p-6">
+      <PortalLayout>
+        <main className="flex-1 flex flex-col overflow-hidden bg-background p-6">
             <div className="flex justify-center items-center h-full">
               <div className="text-center max-w-md">
                 <Building2 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">Property Not Found</h2>
+                <h2 className="font-display text-4xl font-semibold tracking-tight text-foreground mb-2">Property Not Found</h2>
                 <p className="text-gray-500 dark:text-gray-400 mb-6">The property you're looking for doesn't exist or has been deleted.</p>
                 <Link href="/properties">
                   <Button>
@@ -172,22 +164,16 @@ const PropertyDetails = () => {
               </div>
             </div>
           </main>
-        </div>
-        <MobileNavigation />
-      </div>
+      </PortalLayout>
     );
   }
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
-      <Header />
-      
-      <div className="flex flex-1 overflow-hidden">
-        <SidebarNavigation />
-        
-        <main className="flex-1 flex flex-col overflow-hidden">
+    <PortalLayout>
+      <main className="flex-1 flex flex-col overflow-hidden">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="flex min-h-0 flex-1 flex-col">
           {/* Property Header */}
-          <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4">
+          <div className="bg-card border-b border-gray-200 dark:border-gray-800 p-4">
             <div className="mb-4">
               <Breadcrumb>
                 <BreadcrumbList>
@@ -209,7 +195,7 @@ const PropertyDetails = () => {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-gray-800 dark:text-white">{property.name}</h1>
+                  <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground">{property.name}</h1>
                   <Badge variant="outline" className={getStatusColor(property.status)}>
                     {property.status === 'active' ? 'Active' : 
                      property.status === 'pending' ? 'Pending' : 'Archived'}
@@ -224,10 +210,9 @@ const PropertyDetails = () => {
                 </div>
               </div>
               
-              <div className="flex gap-2">
-                <Button variant="outline" className="text-gray-700 dark:text-gray-300">
-                  <Edit className="mr-1 h-4 w-4" />
-                  Edit
+              <div className="flex flex-wrap gap-2">
+                <Button asChild>
+                  <Link href={`/properties/${propertyId}/scene`}><Axis3d className="mr-1 h-4 w-4" /> Scene Studio</Link>
                 </Button>
                 <Button variant="destructive" onClick={handleDelete}>
                   <Trash className="mr-1 h-4 w-4" />
@@ -236,18 +221,18 @@ const PropertyDetails = () => {
               </div>
             </div>
             
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-6">
+            <div className="mt-6 overflow-x-auto">
               <TabsList>
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="models">3D Models ({models.length})</TabsTrigger>
                 <TabsTrigger value="projects">Projects ({projects.length})</TabsTrigger>
                 <TabsTrigger value="analytics">Analytics</TabsTrigger>
               </TabsList>
-            </Tabs>
+            </div>
           </div>
           
           {/* Property Content */}
-          <div className="flex-1 overflow-y-auto dashboard-scrollbar p-6 bg-gray-50 dark:bg-gray-900">
+          <div className="flex-1 overflow-y-auto dashboard-scrollbar p-5 sm:p-8 bg-background">
             <TabsContent value="overview" className="mt-0">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Property Info */}
@@ -276,7 +261,7 @@ const PropertyDetails = () => {
                       <p className="text-sm text-gray-500 dark:text-gray-400">Created</p>
                       <p className="font-medium dark:text-white flex items-center">
                         <CalendarCheck className="h-4 w-4 mr-2 text-gray-400" />
-                        {new Date(property.createdAt).toLocaleDateString()}
+                        {property.createdAt ? new Date(property.createdAt).toLocaleDateString() : "—"}
                       </p>
                     </div>
                     
@@ -531,7 +516,7 @@ const PropertyDetails = () => {
                         <div className="grid grid-cols-2 gap-3">
                           <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded">
                             <p className="text-xs text-gray-500 dark:text-gray-400">Budget</p>
-                            <p className="font-semibold dark:text-white">${(project.budget / 1000000).toFixed(1)}M</p>
+                            <p className="font-semibold dark:text-white">{project.budget == null ? "—" : `$${(project.budget / 1000000).toFixed(1)}M`}</p>
                           </div>
                           <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded">
                             <p className="text-xs text-gray-500 dark:text-gray-400">ROI (est.)</p>
@@ -629,11 +614,10 @@ const PropertyDetails = () => {
               </div>
             </TabsContent>
           </div>
+          </Tabs>
         </main>
-      </div>
       
-      <MobileNavigation />
-    </div>
+    </PortalLayout>
   );
 };
 

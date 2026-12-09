@@ -23,9 +23,7 @@ import {
 import { IStorage } from "./storage";
 
 export class PgStorage implements IStorage {
-  constructor() {
-    this.initializeDemoData();
-  }
+  readonly ready = this.initializeDemoData();
 
   private async initializeDemoData() {
     try {
@@ -175,8 +173,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteProperty(id: number): Promise<boolean> {
-    const result = await db.delete(properties).where(eq(properties.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(properties).where(eq(properties.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Project operations
@@ -204,8 +202,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteProject(id: number): Promise<boolean> {
-    const result = await db.delete(projects).where(eq(projects.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(projects).where(eq(projects.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // 3D Model operations
@@ -233,8 +231,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteModel(id: number): Promise<boolean> {
-    const result = await db.delete(models).where(eq(models.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(models).where(eq(models.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Team member operations
@@ -248,15 +246,14 @@ export class PgStorage implements IStorage {
   }
 
   async deleteTeamMember(id: number): Promise<boolean> {
-    const result = await db.delete(teamMembers).where(eq(teamMembers.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(teamMembers).where(eq(teamMembers.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Timeline event operations
   async getTimelineEvents(userId: number, limit?: number): Promise<TimelineEvent[]> {
-    let query = db.select().from(timelineEvents).where(eq(timelineEvents.userId, userId)).orderBy(desc(timelineEvents.date));
-    if (limit) query = query.limit(limit);
-    return await query;
+    const query = db.select().from(timelineEvents).where(eq(timelineEvents.userId, userId)).orderBy(desc(timelineEvents.date));
+    return limit ? query.limit(limit) : query;
   }
 
   async getProjectTimelineEvents(projectId: number): Promise<TimelineEvent[]> {
@@ -274,8 +271,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteTimelineEvent(id: number): Promise<boolean> {
-    const result = await db.delete(timelineEvents).where(eq(timelineEvents.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(timelineEvents).where(eq(timelineEvents.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Lead operations
@@ -299,8 +296,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteLead(id: number): Promise<boolean> {
-    const result = await db.delete(leads).where(eq(leads.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(leads).where(eq(leads.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Deal operations
@@ -324,8 +321,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteDeal(id: number): Promise<boolean> {
-    const result = await db.delete(deals).where(eq(deals.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(deals).where(eq(deals.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Offer operations
@@ -348,8 +345,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteOffer(id: number): Promise<boolean> {
-    const result = await db.delete(offers).where(eq(offers.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(offers).where(eq(offers.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Document operations
@@ -372,8 +369,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteDocument(id: number): Promise<boolean> {
-    const result = await db.delete(documents).where(eq(documents.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(documents).where(eq(documents.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Open House Session operations
@@ -397,8 +394,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteOpenHouseSession(id: number): Promise<boolean> {
-    const result = await db.delete(openHouseSessions).where(eq(openHouseSessions.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(openHouseSessions).where(eq(openHouseSessions.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Subscription operations
@@ -433,8 +430,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteCalendarEvent(id: number): Promise<boolean> {
-    const result = await db.delete(calendarEvents).where(eq(calendarEvents.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(calendarEvents).where(eq(calendarEvents.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Tour annotation operations
@@ -448,8 +445,8 @@ export class PgStorage implements IStorage {
   }
 
   async deleteTourAnnotation(id: number): Promise<boolean> {
-    const result = await db.delete(tourAnnotations).where(eq(tourAnnotations.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = await db.delete(tourAnnotations).where(eq(tourAnnotations.id, id)).returning();
+    return deleted.length > 0;
   }
 
   // Stats
