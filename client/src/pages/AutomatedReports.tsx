@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import type { Property } from "@shared/schema";
-import ARRELogo from "@/assets/ARRE Logo.png";
+import ARRELogo from "@/assets/arre-brand.png";
 import {
   FileBarChart, Download, Eye, Star, Building2, TrendingUp, Users, Clock,
   BarChart3, Mail, Share2, Printer, ChevronRight, CheckCircle2

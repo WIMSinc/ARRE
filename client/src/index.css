@@ -7,14 +7,14 @@
   --background: 0 0% 100%;
   --foreground: 0 0% 8%;
   --muted: 0 0% 95%;
-  --muted-foreground: 0 0% 35%;
+  --muted-foreground: 210.000 1.149% 34.118%; /* #565758 · ARRE Gray */
   --popover: 0 0% 100%;
   --popover-foreground: 0 0% 8%;
   --card: 0 0% 100%;
   --card-foreground: 0 0% 8%;
   --border: 0 0% 89%;
   --input: 0 0% 84%;
-  --primary: 0 72% 46%;
+  --primary: 357.586 71.311% 47.843%; /* #D1232A · ARRE Red */
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 10%;
   --secondary-foreground: 0 0% 100%;
