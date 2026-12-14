@@ -1,0 +1,183 @@
+.review .frame {
+  width: min(90%, 1360px);
+  margin: auto;
+}
+.review nav a:hover {
+  color: #d1232a;
+}
+.review .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.review .hero {
+  overflow: hidden;
+  position: relative;
+}
+.review .pitch {
+  padding: clamp(65px, 7vw, 115px) 0;
+  position: relative;
+  z-index: 2;
+  width: 42%;
+}
+.review h1 {
+  margin-top: 26px;
+  font-size: clamp(52px, 5.6vw, 86px);
+  line-height: 1.01;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+}
+.review .stage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - min(14%, 210px));
+  width: min(64%, 1020px);
+}
+.review .model {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  mask-image:
+    radial-gradient(
+      ellipse closest-side,
+      black 61%,
+      #000a 87%,
+      transparent 124%
+    ),
+    linear-gradient(to right, transparent, black 22%);
+  mask-composite: intersect;
+}
+.review .model:active {
+  cursor: grabbing;
+}
+.review .pin,
+.review .controls {
+  position: absolute;
+  background: white;
+  box-shadow: 0 3px 16px #20232a24;
+  border-radius: 9px;
+}
+.review .pin {
+  transform: translate(-50%, calc(-100% - 15px));
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.review .pin:after,
+.review .pin:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #d1232a;
+}
+.review .pin:after {
+  top: 100%;
+  width: 2px;
+  height: 18px;
+}
+.review .pin:before {
+  top: calc(100% + 13px);
+  width: 11px;
+  height: 11px;
+  border: 2px solid white;
+  border-radius: 100%;
+}
+.review .pin[aria-pressed="true"],
+.review .pin:hover {
+  background: #d1232a;
+  color: white;
+  z-index: 1;
+}
+.review .controls {
+  right: 8%;
+  bottom: 5%;
+  display: flex;
+  z-index: 2;
+}
+.review .controls button {
+  border-left: 1px solid #eee;
+  padding: 13px;
+}
+.review .controls button:hover {
+  color: #d1232a;
+}
+@media (max-width: 900px) {
+  .review .pitch {
+    width: 100%;
+    padding: 40px 0 0;
+  }
+  .review .pitch p:not(.eyebrow) {
+    font-size: 16px;
+    margin: 16px 0 20px;
+  }
+  .review h1 {
+    font-size: clamp(44px, 9vw, 64px);
+    margin-top: 16px;
+  }
+  .review .stage {
+    position: relative;
+    width: 111%;
+    left: -5.5%;
+    height: clamp(360px, 85vw, 520px);
+  }
+  .review .model {
+    mask-image: linear-gradient(transparent, black 20%, black 85%, transparent);
+  }
+  .review .pin {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .review .controls {
+    bottom: 3%;
+    right: 5%;
+  }
+}
+@media print {
+  .review .frame {
+    width: 100%;
+  }
+  .review #compare + section > div.grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .review #compare + section button {
+    padding: 10px;
+  }
+}
+.review #compare {
+  scroll-margin-top: min(71vh, 700px);
+}
+@media (max-width: 900px) {
+  .review .stage {
+    margin-top: 20px;
+  }
+  .review .controls {
+    bottom: 0;
+  }
+}
+@media (max-width: 365px) {
+  .review header .frame {
+    width: 96%;
+  }
+  .review header a {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media print {
+  .review img:not([src]) {
+    display: none;
+  }
+  .review #compare + section {
+    padding: 20px 0;
+  }
+  .review #compare + section h2 {
+    font-size: 24px;
+  }
+  .review #compare .frame {
+    padding: 10px 0;
+  }
+}

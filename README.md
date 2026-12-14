@@ -43,5 +43,6 @@ The build compiles Vite and Express. The repository has existing TypeScript diag
 | Review Vercel routing, sign-in protection, and service identity | [Vercel–Cloud Run integration](docs/vercel-cloud-run-review.md) |
 | Stage an authorized Willowbrook fixture for local development | [Willowbrook demo](docs/willowbrook-demo.md) |
 | Apply the approved web branding | [Brand standards](docs/brand-standards.md) |
+| Review the public demo and release criteria | [Prelaunch review](docs/launch-review.md) |
 
 The frontend lives in `client/`, the Express API in `server/`, shared contracts in `shared/`, schema migrations in `migrations/`, and the Vercel function in `api/`. Deployment allowlists keep private local fixtures out of Cloud Build and Docker.

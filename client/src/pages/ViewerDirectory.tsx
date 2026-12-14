@@ -16,6 +16,7 @@ export default function ViewerDirectory() {
         <div className="mx-auto max-w-5xl">
         <h1 className="text-4xl font-bold tracking-tight">VR/AR Viewer</h1>
         <p className="mb-7 mt-3 text-muted-foreground">Choose a property to prepare a scene or open its published web tour from Scene Studio.</p>
+        <section className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"><div><h2 className="font-bold">Harbor Square</h2><p className="text-sm text-muted-foreground">Interactive sample · Compare two development plans</p></div><Button asChild variant="outline"><Link href="/">Explore sample <ArrowRight aria-hidden="true" /></Link></Button></section>
         {willowbrook.data && (
           <section className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-4">
             <div><h2 className="font-bold">{willowbrook.data.name} digital twin</h2><p className="text-sm text-muted-foreground">{willowbrook.data.location}</p></div>

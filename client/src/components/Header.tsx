@@ -5,7 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import logo from "@/assets/arre-brand.png";
 
 const destinations = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/portfolio", label: "Portfolio", icon: LayoutDashboard },
   { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/viewer", label: "VR/AR Viewer", icon: Glasses },
   { href: "/settings", label: "Settings", icon: Settings },
@@ -19,7 +19,7 @@ export default function Header() {
   return (
     <header className="relative z-30 shrink-0 border-b bg-white">
       <div className="mx-auto flex h-16 max-w-[85rem] items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-3 font-bold" aria-label="ARRE dashboard">
+        <Link href="/" className="flex items-center gap-3 font-bold" aria-label="ARRE home">
           <img src={logo} alt="" className="size-9 rounded-lg object-contain" />
           <span>ARRE</span>
         </Link>

@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[85rem] px-5 py-9 sm:px-8 sm:py-12">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" aria-label="ARRE dashboard" className="inline-flex items-center gap-3 font-bold">
+            <Link href="/" aria-label="ARRE home" className="inline-flex items-center gap-3 font-bold">
               <img src={logo} alt="" className="size-9 rounded-lg" /> ARRE
             </Link>
             <p className="mt-4 max-w-64 text-sm leading-relaxed text-muted-foreground">
