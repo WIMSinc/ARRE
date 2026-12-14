@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Header from "@/components/Header";
 import SidebarNavigation from "@/components/SidebarNavigation";
 import MobileNavigation from "@/components/MobileNavigation";
@@ -21,7 +20,6 @@ import {
 } from 'lucide-react';
 
 export default function Analytics() {
-  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   const featureStats = [
     { name: "VR Sessions", value: "1,247", change: "+23%", icon: Headphones, color: "text-blue-600" },
@@ -228,10 +226,7 @@ export default function Analytics() {
         </main>
       </div>
 
-      <MobileNavigation 
-        isOpen={isMobileNavOpen} 
-        onClose={() => setIsMobileNavOpen(false)} 
-      />
+      <MobileNavigation />
     </div>
   );
 }

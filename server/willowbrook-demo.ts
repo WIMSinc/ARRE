@@ -1,3 +1,4 @@
+import {validateSnapshot} from "@shared/parcels";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { Router } from "express";
@@ -40,6 +41,12 @@ export function willowbrookDemoRouter() {
         ...metadataSchema.parse(JSON.parse(rawMetadata)), dataset,
         modelUrl: "/api" + base + "/model.glb", planUrl: "/api" + base + "/plan.jpg",
       };
+      try {
+        const refs = project.facts.find(f => f.label === "Parcel references")?.value;
+        if (refs) project.parcels = validateSnapshot(JSON.parse(await readFile(path.join(directory,"parcels.json"),"utf8")), refs);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.warn("Skipping invalid private parcel snapshot");
+      }
       res.json(project);
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") {

@@ -12,6 +12,7 @@ import type { Property } from "@shared/schema";
 const sections = [
   { label: "", links: [
     { icon: LayoutDashboard, label: "Dashboard", href: "/operations" },
+    { icon: BarChartHorizontal, label: "Scenario studio", href: "/scenarios" },
     { icon: Building2, label: "Properties", href: "/properties" },
     { icon: FolderKanban, label: "Projects", href: "/projects" },
     { icon: Axis3d, label: "3D Models", href: "/models" },

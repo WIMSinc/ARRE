@@ -1,3 +1,4 @@
+import { sectors } from "../scenarios/sectors";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -66,15 +67,15 @@ export default function SiteReview() {
             <img src={logo} alt="" className="size-10" /> ARRE
           </Link>
           <nav
-            className="hidden gap-9 text-sm font-semibold md:flex"
+            className="hidden gap-5 text-sm font-semibold lg:flex"
             aria-label="Main navigation"
           >
-            <a href="#model">Interactive demo</a>
-            <a href="#compare">Plan comparison</a>
             <Link href="/portfolio">Portfolio</Link>
+            <a href="#compare">Plan comparison</a>
+            <Link href="/scenarios">Scenario studio</Link>
             <Link href="/viewer">3D viewer</Link>
           </nav>
-          <Link href="/portfolio" className="text-sm font-semibold md:hidden">
+          <Link href="/portfolio" className="text-sm font-semibold lg:hidden">
             Portfolio
           </Link>
           <Link
@@ -91,7 +92,7 @@ export default function SiteReview() {
             <div className="pitch">
               <p className="eyebrow flex items-center gap-3">
                 <span className="h-0.5 w-8 bg-primary" />
-                Real estate intelligence
+                Site intelligence
               </p>
               <h1>
                 See the site.
@@ -101,7 +102,7 @@ export default function SiteReview() {
                 comes next<span className="text-primary">.</span>
               </h1>
               <p className="mb-8 mt-6 max-w-[26rem] text-lg leading-relaxed text-muted-foreground">
-                Explore a development in 3D, compare building plans and bring a
+                Explore a site in 3D, compare development options and bring a
                 clear proposal to your next project review.
               </p>
               <a
@@ -275,6 +276,34 @@ export default function SiteReview() {
           <p className="hidden print:block">
             ARRE · Harbor Square · {new Date().toLocaleDateString()}
           </p>
+        </section>
+        <section className="border-t bg-neutral-50 py-14 print:hidden">
+          <div className="frame">
+            <p className="eyebrow text-primary">Scenario studio</p>
+            <h2 className="my-3 text-3xl font-bold tracking-tight">
+              What are you planning?
+            </h2>
+            <p className="text-muted-foreground">
+              Choose a sector to test assumptions and prepare a review brief.
+            </p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {sectors.map((s) => (
+                <Link
+                  key={s.id}
+                  href={"/scenarios?sector=" + s.id}
+                  className="rounded-xl border bg-white p-5 hover:border-primary"
+                >
+                  <span className="flex items-center justify-between font-bold">
+                    {s.name}
+                    <ArrowRight size={16} className="text-primary" />
+                  </span>
+                  <span className="mt-2 block text-sm text-muted-foreground">
+                    {s.title}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </section>
       </main>
       <div className="print:hidden">

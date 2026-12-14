@@ -33,7 +33,7 @@ npm run build
 npm run check
 ```
 
-The build compiles Vite and Express. The repository has existing TypeScript diagnostics, so review the output of `npm run check` when validating a change. Use a feature branch for new changes and review the deployment and affected routes before merging. **Do not commit** local environment files, tokens, database files, private source documents, or Willowbrook model and plan files.
+The build compiles Vite and Express. Run `npm run check` and `node tests/review.test.mjs` to verify types and site review calculations. Use a feature branch for new changes and review the deployment and affected routes before merging. **Do not commit** local environment files, tokens, database files, private source documents, or Willowbrook model and plan files.
 
 ## Where to go next
 
@@ -46,3 +46,9 @@ The build compiles Vite and Express. The repository has existing TypeScript diag
 | Review the public demo and release criteria | [Prelaunch review](docs/launch-review.md) |
 
 The frontend lives in `client/`, the Express API in `server/`, shared contracts in `shared/`, schema migrations in `migrations/`, and the Vercel function in `api/`. Deployment allowlists keep private local fixtures out of Cloud Build and Docker.
+
+## Scenario reviews
+
+In this feature branch, use `/scenarios` to compare assumptions in mixed use, commercial, industrial, city planning, mining, infrastructure, multifamily and insurance studies. For example, `/scenarios?sector=infrastructure` opens the corridor study. Settings are illustrative. Edits are scoped to the mounted page. CSV includes figures and checklist state. Print includes notes. A URL selects a template and never transmits edited figures. Use only sample data in staging.
+
+The private `/demos/willowbrook` workflow supports lot-level review files and optional parcel snapshots. See the [fixture and review instructions](docs/willowbrook-demo.md).

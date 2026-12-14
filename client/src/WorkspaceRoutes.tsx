@@ -21,10 +21,12 @@ import AutomatedReports from "@/pages/AutomatedReports";
 import SitePage from "@/pages/SitePage";
 import ViewerDirectory from "@/pages/ViewerDirectory";
 import WillowbrookDemo from "@/features/digital-twin/WillowbrookDemo";
+import Scenarios from "@/features/scenarios/Scenarios";
 
 export default function WorkspaceRoutes() {
   return (
     <Switch>
+      <Route path="/scenarios" component={Scenarios} />
       <Route path="/portfolio" component={Portal} />
       <Route path="/operations" component={Dashboard} />
       <Route path="/properties" component={Properties} />

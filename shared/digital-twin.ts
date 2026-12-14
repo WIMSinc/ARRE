@@ -23,6 +23,7 @@ export type LotCategory = TwinLot["type"];
 export type TwinDataset = z.infer<typeof lotDatasetSchema>;
 export type ProjectFact = { label: string; value: string; source: string };
 export type TwinProject = {
+  parcels?: import("./parcels").ParcelSnapshot;
   name: string; location: string; revision: string;
   modelUrl: string; planUrl: string;
   dataset: TwinDataset;

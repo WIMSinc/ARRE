@@ -9,7 +9,7 @@ interface ProjectDetailsProps {
 
 const ProjectDetails = ({ project }: ProjectDetailsProps) => {
   // Fetch team members for this project
-  const { data: teamMembers = [] } = useQuery({
+  const { data: teamMembers = [] } = useQuery<TeamMember[]>({
     queryKey: [`/api/team-members?projectId=${project.id}`],
     enabled: !!project.id,
   });
@@ -33,7 +33,7 @@ const ProjectDetails = ({ project }: ProjectDetailsProps) => {
           <div className="flex -space-x-2 overflow-hidden mb-2">
             {teamMembers.slice(0, 3).map((member: TeamMember) => (
               <Avatar key={member.id} className="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-gray-800">
-                <AvatarImage src={member.imageUrl} alt={member.name} />
+                <AvatarImage src={member.imageUrl ?? undefined} alt={member.name} />
                 <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
               </Avatar>
             ))}
@@ -50,7 +50,7 @@ const ProjectDetails = ({ project }: ProjectDetailsProps) => {
           <div className="grid grid-cols-2 gap-2">
             <div className="bg-gray-50 dark:bg-gray-700 p-2 rounded">
               <p className="text-xs text-gray-500 dark:text-gray-400">Budget</p>
-              <p className="font-semibold dark:text-white">${(project.budget / 1000000).toFixed(1)}M</p>
+              <p className="font-semibold dark:text-white">{project.budget == null ? "—" : "$" + (project.budget / 1000000).toFixed(1) + "M"}</p>
             </div>
             <div className="bg-gray-50 dark:bg-gray-700 p-2 rounded">
               <p className="text-xs text-gray-500 dark:text-gray-400">ROI (est.)</p>

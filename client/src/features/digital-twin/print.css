@@ -1,0 +1,40 @@
+@media print {
+  body:has(.project-brief) #root :is(header, nav, aside) {
+    display: none !important;
+  }
+  body:has(.project-brief)
+    #root
+    :is(.h-dvh, .overflow-hidden, .overflow-auto):has(.project-brief),
+  .project-brief {
+    height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  .project-brief section,
+  .project-brief dl > div {
+    break-inside: avoid;
+  }
+  .project-brief {
+    font-size: 12px;
+    padding: 0;
+    print-color-adjust: exact;
+  }
+  .project-brief button {
+    color: black;
+  }
+}
+@media print {
+  .project-brief :is(.p-5, .p-4, .p-3) {
+    padding: 8px;
+  }
+  .project-brief :is(.my-6, .my-4) {
+    margin-block: 10px;
+  }
+  .project-brief :is(.text-sm, .text-xs) {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .project-brief .text-3xl {
+    font-size: 22px;
+  }
+}

@@ -17,7 +17,7 @@ export default function Footer() {
               <img src={logo} alt="" className="size-9 rounded-lg" /> ARRE
             </Link>
             <p className="mt-4 max-w-64 text-sm leading-relaxed text-muted-foreground">
-              Mixed reality for commercial real estate. Prepare and share immersive property tours.
+              Explore sites and compare plans for real estate, industry and infrastructure.
             </p>
           </div>
           {sections.map(({ title, links }) => (

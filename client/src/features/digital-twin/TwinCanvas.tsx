@@ -6,12 +6,12 @@ import type { LotCategory, TwinProject } from "@shared/digital-twin";
 
 export type View = "overhead" | "perspective";
 type Props = {
-  project: TwinProject; view: View; reset: number; showPlan: boolean;
+  phase: Set<number>; focus: number; project: TwinProject; view: View; reset: number; showPlan: boolean;
   visibleCategories: Record<LotCategory, boolean>;
   selected: number | null; onSelect: (id: number) => void;
 };
 type Viewer = {
-  frame: (view: View) => void;
+  frame: (view: View) => void; focus: () => void;
   applyLayers: () => void;
 };
 
@@ -63,6 +63,9 @@ export default function TwinCanvas(props: Props) {
     let planMaterial: THREE.MeshBasicMaterial | undefined;
     let highlight: THREE.BoxHelper | undefined;
     const lots = new Map<number, THREE.Mesh>();
+    const original = new Map<number, THREE.Material | THREE.Material[]>();
+    const phaseMaterial = new THREE.MeshBasicMaterial({color:0xd1232a,side:THREE.DoubleSide});
+    const selectedMaterial = new THREE.MeshBasicMaterial({color:0xffaf22,side:THREE.DoubleSide});
     const raycaster = new THREE.Raycaster();
     const knownLots = new Map(project.dataset.lots.map((lot) => [lot.n, lot]));
     const materials = new Set<THREE.Material>();
@@ -118,7 +121,7 @@ export default function TwinCanvas(props: Props) {
         const id = Number(match[1]);
         if (knownLots.get(id)?.type === match[2] && !lots.has(id)) {
           object.userData.lotId = id;
-          lots.set(id, object);
+          lots.set(id, object); original.set(id,object.material);
         }
       });
       if (stopped) {
@@ -153,7 +156,10 @@ export default function TwinCanvas(props: Props) {
       function applyLayers() {
         const { selected, showPlan, visibleCategories } = settings.current;
         if (plan) plan.visible = showPlan;
-        for (const [id, mesh] of lots) mesh.visible = visibleCategories[knownLots.get(id)!.type];
+        for (const [id, mesh] of lots) {
+          mesh.visible = visibleCategories[knownLots.get(id)!.type];
+          mesh.material = selected === id ? selectedMaterial : settings.current.phase.has(id) ? phaseMaterial : original.get(id)!;
+        }
         const active = selected == null ? undefined : lots.get(selected);
         if (active?.visible) {
           if (!highlight) {
@@ -163,7 +169,15 @@ export default function TwinCanvas(props: Props) {
           highlight.visible = true;
         } else if (highlight) highlight.visible = false;
       }
-      viewer.current = { frame, applyLayers };
+      function focus(){
+        const selected=lots.get(settings.current.selected ?? -1);
+        if(!selected?.visible) return;
+        const target = new THREE.Box3().setFromObject(selected).getCenter(new THREE.Vector3());
+        controls.target.copy(target);
+        camera.position.copy(target).add(new THREE.Vector3(28,50,38));
+        controls.update();
+      }
+      viewer.current = { frame, applyLayers, focus };
       frame(settings.current.view);
       applyLayers();
       setStatus("");
@@ -183,7 +197,7 @@ export default function TwinCanvas(props: Props) {
       resize.disconnect();
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointerup", up);
-      controls.dispose();
+      controls.dispose(); phaseMaterial.dispose();selectedMaterial.dispose();
       highlight?.dispose();
       planMaterial?.dispose();
       planTexture?.dispose();
@@ -194,7 +208,8 @@ export default function TwinCanvas(props: Props) {
   }, [project]);
 
   useEffect(() => { viewer.current?.frame(props.view); }, [props.view, props.reset]);
-  useEffect(() => { viewer.current?.applyLayers(); }, [props.showPlan, props.visibleCategories, props.selected]);
+  useEffect(() => { viewer.current?.applyLayers(); }, [props.showPlan, props.visibleCategories, props.selected, props.phase]);
+  useEffect(()=>{if(props.focus)viewer.current?.focus()},[props.focus]);
 
   return (
     <div className="relative h-[clamp(300px,55vh,650px)] overflow-hidden rounded-lg border bg-muted">

@@ -14,8 +14,9 @@ type Source = {
 const groups: { id: string; label: string; description: string; sources: Source[] }[] = [
   {
     id: "current", label: "Current",
-    description: "Working intake in the demo workspace. ARRE has no connected external property or market data feeds.",
+    description: "Demo tools and manually refreshed snapshots. No continuous property or market feeds.",
     sources: [
+      { name: "NC OneMap parcels", use: "Match Gaston County alternate IDs and inspect saved GIS polygons independently of the model.", access: "Private Willowbrook development fixture only · manual refresh",docs:"https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1" },
       { name: "GLB model upload", use: "Upload a self-contained GLB up to 25 MB and publish a versioned scene.", access: "Scene Studio · workspace demo", internal: "/viewer" },
       { name: "Model request", use: "Save a property brief for plans, BIM, scans or site maps for an assisted workflow.", access: "Brief intake · file conversion pending", internal: "/viewer" },
     ],
@@ -43,6 +44,7 @@ const groups: { id: string; label: string; description: string; sources: Source[
       { name: "Property and mobility intelligence", use: "Add customer-approved comps or measured trade areas when needed for diligence.", access: "Contracted CRE and mobility data · start with customer files", docs: "https://www.placer.ai/products/api" },
       { name: "Insurance portfolio screening", use: "Use an approved location schedule and one agreed hazard source for inspection triage.", access: "Design partner and authorized data required" },
       { name: "Mining and drilling site review", use: "Review surface change or a permitted footprint against an operator survey and regulator records.", access: "One site and regulator per pilot", docs: "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/mining-program" },
+      { name: "Infrastructure corridors", use: "Compare proposed rights of way with official transport networks, crossings and easements.", access: "Federal transport data and approved local engineering records", docs:"https://geodata.bts.gov/" },
     ],
   },
 ];
