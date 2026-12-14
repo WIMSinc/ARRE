@@ -49,6 +49,6 @@ The frontend lives in `client/`, the Express API in `server/`, shared contracts 
 
 ## Scenario reviews
 
-In this feature branch, use `/scenarios` to compare assumptions in mixed use, commercial, industrial, city planning, mining, infrastructure, multifamily and insurance studies. For example, `/scenarios?sector=infrastructure` opens the corridor study. Settings are illustrative. Edits are scoped to the mounted page. CSV includes figures and checklist state. Print includes notes. A URL selects a template and never transmits edited figures. Use only sample data in staging.
+In this feature branch, use `/scenarios` to compare assumptions in mixed use, commercial, industrial, city planning, mining, infrastructure, multifamily and insurance studies. For example, `/scenarios?sector=infrastructure` opens the corridor study. Settings are illustrative. Unsaved edits are scoped to the mounted page. See [Project room pilot](docs/project-room.md) for saved versions, permissions, opt-in maps and booking configuration. CSV includes figures and checklist state. Print includes notes. A URL selects a template and never transmits edited figures. Use only sample data in staging.
 
 The private `/demos/willowbrook` workflow supports lot-level review files and optional parcel snapshots. See the [fixture and review instructions](docs/willowbrook-demo.md).

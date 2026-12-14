@@ -74,6 +74,7 @@ export default function SiteReview() {
             <a href="#compare">Plan comparison</a>
             <Link href="/scenarios">Scenario studio</Link>
             <Link href="/viewer">3D viewer</Link>
+            <Link href="/contact">Plan a pilot</Link>
           </nav>
           <Link href="/portfolio" className="text-sm font-semibold lg:hidden">
             Portfolio

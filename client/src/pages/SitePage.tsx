@@ -1,3 +1,4 @@
+import Pilot from "@/features/room/Pilot";
 import { Link, useParams } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -42,7 +43,7 @@ const pages: Record<string, Page> = {
     title: "Contact Us",
     intro: "ARRE’s contact details and social profiles are being prepared for launch.",
     sections: [
-      { title: "Demo and sales inquiries", text: "A verified email address or booking link will go here once it is supplied." },
+      { title: "Demo and sales inquiries", text: "Use your agenda to outline the site, data and decision for the pilot." },
       { title: "Support", text: "For this workspace preview, use the Help Center for model upload and viewing guidance." },
     ],
     links: [["/help", "Open the Help Center"]],
@@ -96,6 +97,7 @@ export default function SitePage() {
       <main className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{content.title}</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{content.intro}</p>
+        {page==="contact"&&<Pilot/>}
         <div className="mt-8">
           {content.sections.map(({ title, text }) => (
             <section key={title} className="border-t py-5">

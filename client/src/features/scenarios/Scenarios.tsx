@@ -1,3 +1,7 @@
+import SiteContext from "../room/SiteContext";
+import Evidence from "../room/Evidence";
+import { lazy, Suspense } from "react";
+const Room = lazy(() => import("../room/Room"));
 import { useState } from "react";
 import { Link } from "wouter";
 import { Download, Printer, RotateCcw, ArrowRight } from "lucide-react";
@@ -51,6 +55,41 @@ export default function Scenarios() {
   );
   const delta = results[1] - results[0];
   const signed = (v: number) => (v > 0 ? "+" : "") + fmt(v);
+  const records = ready
+    ? [
+        {
+          label: study.metric,
+          value:
+            "Baseline " +
+            fmt(results[0]) +
+            " → Proposal " +
+            fmt(results[1]) +
+            " " +
+            study.unit +
+            " (" +
+            signed(delta) +
+            ")",
+          source: study.formula,
+        },
+        ...study.inputs.map(([label], i) => ({
+          label,
+          value: draft.inputs[i].join(" → "),
+          source: "Scenario assumptions · baseline and proposal",
+        })),
+        ...study.review.map((label, i) => ({
+          label,
+          value: draft.checks[i] ? "Reviewed" : "Open",
+          source: "Review checklist",
+        })),
+      ]
+    : [];
+  const brief = ready
+    ? [
+        study.name + " · Illustrative review",
+        ...records.map((r) => r.label + " · " + r.value + " · " + r.source),
+        draft.notes,
+      ].join("\n")
+    : "";
   function download() {
     const rows = [
       ["ARRE illustrative study", study.name],
@@ -103,8 +142,8 @@ export default function Scenarios() {
             </div>
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
-            Illustrative assumptions · Edits stay on this page until you leave.
-            Print to retain your notes.
+            Illustrative assumptions · Save a version or print the brief before
+            leaving.
           </p>
           <div
             className="my-6 flex flex-wrap gap-2 print:hidden"
@@ -272,6 +311,15 @@ export default function Scenarios() {
               {draft.notes}
             </p>
           </section>
+          {ready && (
+            <Evidence key={JSON.stringify(records)} records={records} />
+          )}
+          <Suspense fallback={<p>Loading versions…</p>}>
+            <Room brief={brief} />
+          </Suspense>
+          <div className="mt-5 print:hidden">
+            <SiteContext />
+          </div>
           <div className="mt-5 flex flex-wrap gap-6 text-sm font-semibold text-primary print:hidden">
             {twin && (
               <Link

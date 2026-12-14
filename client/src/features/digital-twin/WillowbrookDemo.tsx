@@ -1,3 +1,4 @@
+import Evidence from "../room/Evidence";
 import { parseLots, compactLots } from "./phase";
 import { ParcelReview } from "./ParcelReview";
 import "./print.css";
@@ -54,7 +55,7 @@ function TwinExplorer({ project }: { project: TwinProject }) {
   const [input, setInput] = useState("");
   const [phase, setPhase] = useState(new Set<number>());
   const [notes, setNotes] = useState("");
-  const [search, setSearch] = useState("");
+
   const ids = new Set(project.dataset.lots.map((l) => l.n));
   const parsed = parseLots(input, ids);
   const [comments, setComments] = useState<Record<number, string>>({});
@@ -478,33 +479,8 @@ function TwinExplorer({ project }: { project: TwinProject }) {
         </div>
       </section>
       {project.parcels && <ParcelReview data={project.parcels} />}
-      <input
-        type="search"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        aria-label="Search project records"
-        placeholder="Search project records, e.g. sewer or wetlands"
-        className="w-full rounded-lg border p-3 text-sm print:hidden"
-      />
-      {search && (
-        <div role="status" className="mt-3 print:hidden">
-          <Facts
-            title="Matching records"
-            facts={[...facts, ...project.constraints].filter((f) =>
-              Object.values(f)
-                .join(" ")
-                .toLowerCase()
-                .includes(search.toLowerCase()),
-            )}
-          />
-        </div>
-      )}
-      <div
-        className={
-          "mt-6 gap-5 lg:grid-cols-2 print:grid-cols-2 print:break-before-page " +
-          (search ? "hidden print:grid" : "grid")
-        }
-      >
+      <Evidence records={[...project.constraints, ...facts]} />
+      <div className="mt-6 grid gap-5 lg:grid-cols-2 print:grid-cols-2 print:break-before-page">
         <Facts
           title="Development metrics"
           facts={[
